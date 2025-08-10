@@ -1,0 +1,98 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #000000c9;
+  padding: 20px;
+  text-align: center;
+  color: #ffffff;
+}
+
+input, button {
+  padding: 10px;
+  margin: 10px 5px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100px;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+input:focus, button:focus {
+  border-color: #007bff;
+}
+input {
+  width: 290px;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  max-width: 400px;
+  margin: 20px auto;
+  text-align: left;
+  background: #f9f9f9;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: white;
+  color: #000000;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  flex-wrap: wrap; /* Evita que os elementos transbordem */
+}
+li span {
+  flex: 1; /* Faz o texto ocupar o máximo de espaço possível */
+  word-break: break-word; /* Quebra a palavra se for muito grande */
+}
+li:hover {
+  
+  border-color: #bbb;
+  color: #111;
+}
+
+ul li button {
+  background: #302f2f;
+  width: 80px;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  padding: 5px 10px;
+  
+  
+}
+ul li button:hover {
+  background: #444;
+  color: #fff;
+}
+.feita {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.acoes {
+  display: flex;
+  gap: 8px;
+}
+.filtros {
+  display: block;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.filtros button {
+  background-color: #444;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.filtros button:hover {
+  background-color: #666;
+}
