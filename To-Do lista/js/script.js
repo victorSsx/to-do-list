@@ -1,5 +1,6 @@
-// careega tarefas do localStorage
+// carregar tarefas do localStorage
 carregarTarefas();
+
 // Adicionar tarefa
 document.getElementById("adicionar").addEventListener("click", () => {
   const INPUT = document.getElementById("tarefa");
@@ -27,22 +28,20 @@ document.getElementById("adicionar").addEventListener("click", () => {
 
     DELETE_BUTTON.addEventListener("click", () => {
       ITEM.remove();
-      
     });
     FEITO_BUTTON.addEventListener("click", () => {
       ITEM.classList.toggle("feita");
       FEITO_BUTTON.textContent = ITEM.classList.contains("feita")
         ? "Desfazer"
         : "Feito";
-     salvarTarefas();
+      salvarTarefas();
     });
     INPUT.value = "";
     INPUT.focus();
   }
 });
 
-// Filtros de tarefas
-
+// Filtros de tarefas todos, pendentes e feitas
 document.getElementById("filtro-todas").addEventListener("click", () => {
   document.querySelectorAll("#lista-tarefas li").forEach((li) => {
     li.style.display = "flex"; // ou 'block' dependendo do seu layout
@@ -69,6 +68,7 @@ document.getElementById("filtro-feitas").addEventListener("click", () => {
   });
 });
 
+
 // Salvar tarefas no localStorage
 function salvarTarefas() {
   const tarefas = [];
@@ -92,8 +92,26 @@ function carregarTarefas() {
       const span = document.createElement("span");
       span.textContent = tarefa.texto;
 
+      // botão para remover a tarefa feita
+      const DELETE_BUTTON = document.createElement("button");
+      DELETE_BUTTON.textContent = "Remover";
+      DELETE_BUTTON.addEventListener("click", () => {
+        li.remove();
+        salvarTarefas();
+      });
+
       li.appendChild(span);
+      li.appendChild(DELETE_BUTTON);
       document.querySelector("#lista-tarefas").appendChild(li);
     });
   }
 }
+
+// Adicionar evento de tecla Enter para adicionar tarefa
+document.getElementById("tarefa").addEventListener("keypress", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    document.getElementById("adicionar").click();
+  }
+});
+
